@@ -83,6 +83,7 @@ export default defineConfig({
           { text: 'MiniMax H3', link: '/models/minimax-h3' },
           { text: 'Krea 2', link: '/models/krea2' },
           { text: 'Ideogram 4', link: '/models/ideogram-4' },
+          { text: 'Ideogram 4.6', link: '/models/ideogram-4.6' },
           { text: 'Qwen Image 2.1', link: '/models/qwen-image-2-1' },
           { text: 'Qwen Image 2.1 Turbo', link: '/models/qwen-image-2-1-turbo' },
           { text: 'MOSS-Image', link: '/models/moss-image' },

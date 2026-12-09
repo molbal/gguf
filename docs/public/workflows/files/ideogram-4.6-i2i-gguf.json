@@ -1,0 +1,1143 @@
+{
+  "id": "5a5a5e89-490c-43c2-bf0c-2dd95db3956a",
+  "revision": 0,
+  "last_node_id": 23,
+  "last_link_id": 31,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "MarkdownNote",
+      "pos": [
+        60,
+        100
+      ],
+      "size": [
+        440,
+        720
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "inputs": [],
+      "outputs": [],
+      "title": "How to use this workflow",
+      "widgets_values": [
+        "## Ideogram 4.6 dev — GGUF (this fork)\n\nSupport for Ideogram 4.6 was added in **ComfyUI-GGUF** (molbal fork). You need:\n- ComfyUI with Ideogram 4.6 support (upstream commit `7f20a415`, released after v0.47.0) — update ComfyUI first, then restart.\n- This custom node pack updated to the `feature/add-ideogram-4.6-support` branch or later.\n\n**Model files (left to right below):**\n- Diffusion transformer GGUF — [https://huggingface.co/molbal/Ideogram-4.6-gguf](https://huggingface.co/molbal/Ideogram-4.6-gguf) → `ComfyUI/models/diffusion_models/`\n- Text encoder GGUF (text-only Qwen3-VL-8B quant) — [https://huggingface.co/molbal/Ideogram-4.6-gguf](https://huggingface.co/molbal/Ideogram-4.6-gguf) → `ComfyUI/models/text_encoders/`\n- VAE [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors) → `ComfyUI/models/vae/`\n\n**Usage**\n- The CLIP loader **type must be `ideogram4`**.\n- Ideogram 4.6 runs **without CFG** (guidance-free, 1 transformer pass per step): use BasicGuider, no negative conditioning.\n- **Ideogram 4 Scheduler**: 12 steps, mu `1.25`, std `2.25`, alpha `0.25`, sampler `euler`.\n- The model reads **structured JSON captions** (high_level_description + compositional_deconstruction). Write your own, or let the Magic Prompt workflow write one for you: \"Ideogram 4.6 Magic Prompt GGUF Q4_K_M\".\n- If the file names on the repo differ from the ones preselected in the loader widgets, just pick your downloaded files in the dropdowns.\n\n**FAQ & details:** [https://molbal.github.io/gguf/models/ideogram-4.6.html](https://molbal.github.io/gguf/models/ideogram-4.6.html)\n\n**This workflow adds the Magic Prompt LoRA:**\n- Magic prompt LoRA `qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors` — [https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy) (loras/ folder) → `ComfyUI/models/loras/`\n- The **bottom CLIP loader** gets the LoRA applied (via the Load LoRA node, `strength_clip` 1.0) and feeds the **Ideogram 4.6 Magic Prompt** node, which expands your short prompt into the JSON caption the way the LoRA was trained.\n- The caption output is then encoded by the **top CLIP loader without the LoRA** — per the model card, the caption is encoded with the clean text encoder.\n- Add reference images to the Magic Prompt node to write edit instructions instead (requires a text encoder with the vision tower; text-only quants cannot see images).\n- Generating the caption is an LLM sampling pass through the quantized encoder — expect it to take a while; tweak `seed` / `max_length` if the JSON comes back malformed."
+      ],
+      "widgets_values_named": {
+        "text": "## Ideogram 4.6 dev — GGUF (this fork)\n\nSupport for Ideogram 4.6 was added in **ComfyUI-GGUF** (molbal fork). You need:\n- ComfyUI with Ideogram 4.6 support (upstream commit `7f20a415`, released after v0.47.0) — update ComfyUI first, then restart.\n- This custom node pack updated to the `feature/add-ideogram-4.6-support` branch or later.\n\n**Model files (left to right below):**\n- Diffusion transformer GGUF — [https://huggingface.co/molbal/Ideogram-4.6-gguf](https://huggingface.co/molbal/Ideogram-4.6-gguf) → `ComfyUI/models/diffusion_models/`\n- Text encoder GGUF (text-only Qwen3-VL-8B quant) — [https://huggingface.co/molbal/Ideogram-4.6-gguf](https://huggingface.co/molbal/Ideogram-4.6-gguf) → `ComfyUI/models/text_encoders/`\n- VAE [flux2-vae.safetensors](https://huggingface.co/Comfy-Org/flux2-dev/resolve/main/split_files/vae/flux2-vae.safetensors) → `ComfyUI/models/vae/`\n\n**Usage**\n- The CLIP loader **type must be `ideogram4`**.\n- Ideogram 4.6 runs **without CFG** (guidance-free, 1 transformer pass per step): use BasicGuider, no negative conditioning.\n- **Ideogram 4 Scheduler**: 12 steps, mu `1.25`, std `2.25`, alpha `0.25`, sampler `euler`.\n- The model reads **structured JSON captions** (high_level_description + compositional_deconstruction). Write your own, or let the Magic Prompt workflow write one for you: \"Ideogram 4.6 Magic Prompt GGUF Q4_K_M\".\n- If the file names on the repo differ from the ones preselected in the loader widgets, just pick your downloaded files in the dropdowns.\n\n**FAQ & details:** [https://molbal.github.io/gguf/models/ideogram-4.6.html](https://molbal.github.io/gguf/models/ideogram-4.6.html)\n\n**This workflow adds the Magic Prompt LoRA:**\n- Magic prompt LoRA `qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors` — [https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy) (loras/ folder) → `ComfyUI/models/loras/`\n- The **bottom CLIP loader** gets the LoRA applied (via the Load LoRA node, `strength_clip` 1.0) and feeds the **Ideogram 4.6 Magic Prompt** node, which expands your short prompt into the JSON caption the way the LoRA was trained.\n- The caption output is then encoded by the **top CLIP loader without the LoRA** — per the model card, the caption is encoded with the clean text encoder.\n- Add reference images to the Magic Prompt node to write edit instructions instead (requires a text encoder with the vision tower; text-only quants cannot see images).\n- Generating the caption is an LLM sampling pass through the quantized encoder — expect it to take a while; tweak `seed` / `max_length` if the JSON comes back malformed."
+      },
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 2,
+      "type": "UnetLoaderGGUFDynamicVRAM",
+      "pos": [
+        540,
+        98
+      ],
+      "size": [
+        300,
+        78
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "UnetLoaderGGUFDynamicVRAM"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            1,
+            12
+          ]
+        },
+        {
+          "name": "model_name",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ideogram_4-Q8_CR.gguf"
+      ],
+      "widgets_values_named": {
+        "unet_name": "ideogram_4-Q8_CR.gguf"
+      }
+    },
+    {
+      "id": 5,
+      "type": "LoraLoader",
+      "pos": [
+        890,
+        335.1120436665467
+      ],
+      "size": [
+        330,
+        150
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": []
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            3
+          ]
+        }
+      ],
+      "title": "Load Magic Prompt LoRA (clip only)",
+      "widgets_values": [
+        "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "qwen3vl_8b_ideogram_4.6_magic_prompt_lora_bf16.safetensors",
+        "strength_model": 0,
+        "strength_clip": 1
+      }
+    },
+    {
+      "id": 6,
+      "type": "Ideogram46MagicPrompt",
+      "pos": [
+        1284.6882339477538,
+        335.1120436665467
+      ],
+      "size": [
+        420,
+        332
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Ideogram46MagicPrompt"
+      },
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 3
+        },
+        {
+          "name": "width",
+          "shape": 7,
+          "type": "INT",
+          "link": 21
+        },
+        {
+          "name": "height",
+          "shape": 7,
+          "type": "INT",
+          "link": 22
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 26
+        },
+        {
+          "name": "images.image2",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "caption",
+          "type": "STRING",
+          "links": [
+            4,
+            17
+          ]
+        }
+      ],
+      "widgets_values": [
+        "Add a red bandana and a shotghun to the wolf's hand",
+        665310561486330,
+        "randomize",
+        2048,
+        0.7,
+        20,
+        0.8
+      ],
+      "widgets_values_named": {
+        "prompt": "Add a red bandana and a shotghun to the wolf's hand",
+        "seed": 665310561486330,
+        "control_after_generate": "randomize",
+        "max_length": 2048,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      }
+    },
+    {
+      "id": 7,
+      "type": "CLIPTextEncode",
+      "pos": [
+        1740,
+        200
+      ],
+      "size": [
+        430,
+        280
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "inputs": [
+        {
+          "name": "text",
+          "type": "STRING",
+          "widget": {
+            "name": "text"
+          },
+          "link": 4
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 19
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            5
+          ]
+        }
+      ],
+      "title": "Encode caption (clean encoder)",
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 8,
+      "type": "VAELoader",
+      "pos": [
+        540,
+        550
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            6
+          ]
+        }
+      ],
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 9,
+      "type": "EmptyFlux2LatentImage",
+      "pos": [
+        890,
+        560
+      ],
+      "size": [
+        300,
+        130
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 28
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "widget": {
+            "name": "batch_size"
+          },
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            7,
+            20
+          ]
+        }
+      ],
+      "widgets_values": [
+        1024,
+        1024,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 1024,
+        "height": 1024,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 10,
+      "type": "RandomNoise",
+      "pos": [
+        890,
+        740
+      ],
+      "size": [
+        300,
+        110
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "links": [
+            8
+          ]
+        }
+      ],
+      "widgets_values": [
+        927877883378335,
+        "randomize"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 927877883378335,
+        "control_after_generate": "randomize"
+      }
+    },
+    {
+      "id": 11,
+      "type": "KSamplerSelect",
+      "pos": [
+        890,
+        900
+      ],
+      "size": [
+        300,
+        58
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "links": [
+            9
+          ]
+        }
+      ],
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 12,
+      "type": "Ideogram4Scheduler",
+      "pos": [
+        890,
+        1010
+      ],
+      "size": [
+        300,
+        300
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "Ideogram4Scheduler"
+      },
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "widget": {
+            "name": "width"
+          },
+          "link": 23
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "widget": {
+            "name": "height"
+          },
+          "link": 24
+        }
+      ],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "links": [
+            10
+          ]
+        }
+      ],
+      "title": "Ideogram 4 Scheduler (4.6 settings)",
+      "widgets_values": [
+        12,
+        1024,
+        1600,
+        1.25,
+        2.25,
+        0.25
+      ],
+      "widgets_values_named": {
+        "steps": 12,
+        "width": 1024,
+        "height": 1600,
+        "mu": 1.25,
+        "std": 2.25,
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": 13,
+      "type": "BasicGuider",
+      "pos": [
+        2230,
+        260
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 12
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 5
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "links": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "type": "SamplerCustomAdvanced",
+      "pos": [
+        2580,
+        260
+      ],
+      "size": [
+        320,
+        360
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 8
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 11
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 9
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 10
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "output",
+          "type": "LATENT",
+          "links": [
+            14
+          ]
+        },
+        {
+          "name": "denoised_output",
+          "type": "LATENT",
+          "links": []
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "type": "VAEDecode",
+      "pos": [
+        2950,
+        300
+      ],
+      "size": [
+        260,
+        80
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 14
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 6
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            15
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "type": "SaveImage",
+      "pos": [
+        3260,
+        280
+      ],
+      "size": [
+        360,
+        440
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 15
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "Ideogram46_MagicPrompt_GGUF"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Ideogram46_MagicPrompt_GGUF"
+      }
+    },
+    {
+      "id": 17,
+      "type": "PreviewAny",
+      "pos": [
+        1754.9408371473626,
+        518.0000000000002
+      ],
+      "size": [
+        404.91734470774986,
+        193.53370519641487
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "PreviewAny"
+      },
+      "inputs": [
+        {
+          "name": "source",
+          "type": "*",
+          "link": 17
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "links": null
+        }
+      ],
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 18,
+      "type": "CLIPLoader",
+      "pos": [
+        540,
+        230.00000000000003
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            18,
+            19
+          ]
+        }
+      ],
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "ideogram4",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "ideogram4",
+        "device": "default"
+      }
+    },
+    {
+      "id": 19,
+      "type": "GetLatentSize",
+      "pos": [
+        1284.6882339477538,
+        740
+      ],
+      "size": [
+        228.07646789550782,
+        86
+      ],
+      "flags": {
+        "collapsed": true
+      },
+      "order": 11,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetLatentSize"
+      },
+      "inputs": [
+        {
+          "name": "latent",
+          "type": "LATENT",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            21,
+            23
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            22,
+            24
+          ]
+        },
+        {
+          "name": "frames",
+          "type": "INT",
+          "links": null
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "type": "LoadImage",
+      "pos": [
+        1284.6882339477538,
+        -41.868813929825464
+      ],
+      "size": [
+        419.2583283568995,
+        326
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            26,
+            30
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null
+        }
+      ],
+      "widgets_values": [
+        "ComfyUI_00620_.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "ComfyUI_00620_.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 22,
+      "type": "GetImageSize",
+      "pos": [
+        2058.2134610533935,
+        -41.868813929825464
+      ],
+      "size": [
+        140,
+        124
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "GetImageSize"
+      },
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "links": [
+            28
+          ]
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "links": [
+            29
+          ]
+        },
+        {
+          "name": "batch_size",
+          "type": "INT",
+          "links": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "type": "ResizeImageMaskNode",
+      "pos": [
+        1754.9408371473626,
+        -41.868813929825464
+      ],
+      "size": [
+        270,
+        106
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "properties": {
+        "Node name for S&R": "ResizeImageMaskNode"
+      },
+      "inputs": [
+        {
+          "name": "input",
+          "type": "IMAGE,MASK",
+          "link": 30
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resized",
+          "type": "IMAGE",
+          "links": [
+            31
+          ]
+        }
+      ],
+      "widgets_values": [
+        "scale total pixels",
+        1,
+        "area"
+      ],
+      "widgets_values_named": {
+        "resize_type": "scale total pixels",
+        "resize_type.megapixels": 1,
+        "scale_method": "area"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      2,
+      0,
+      5,
+      0,
+      "MODEL"
+    ],
+    [
+      5,
+      7,
+      0,
+      13,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      6,
+      8,
+      0,
+      15,
+      1,
+      "VAE"
+    ],
+    [
+      7,
+      9,
+      0,
+      14,
+      4,
+      "LATENT"
+    ],
+    [
+      8,
+      10,
+      0,
+      14,
+      0,
+      "NOISE"
+    ],
+    [
+      9,
+      11,
+      0,
+      14,
+      2,
+      "SAMPLER"
+    ],
+    [
+      10,
+      12,
+      0,
+      14,
+      3,
+      "SIGMAS"
+    ],
+    [
+      11,
+      13,
+      0,
+      14,
+      1,
+      "GUIDER"
+    ],
+    [
+      12,
+      2,
+      0,
+      13,
+      0,
+      "MODEL"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      0,
+      "LATENT"
+    ],
+    [
+      15,
+      15,
+      0,
+      16,
+      0,
+      "IMAGE"
+    ],
+    [
+      4,
+      6,
+      0,
+      7,
+      0,
+      "STRING"
+    ],
+    [
+      17,
+      6,
+      0,
+      17,
+      0,
+      "STRING"
+    ],
+    [
+      18,
+      18,
+      0,
+      5,
+      1,
+      "CLIP"
+    ],
+    [
+      19,
+      18,
+      0,
+      7,
+      1,
+      "CLIP"
+    ],
+    [
+      20,
+      9,
+      0,
+      19,
+      0,
+      "LATENT"
+    ],
+    [
+      23,
+      19,
+      0,
+      12,
+      0,
+      "INT"
+    ],
+    [
+      24,
+      19,
+      1,
+      12,
+      1,
+      "INT"
+    ],
+    [
+      3,
+      5,
+      1,
+      6,
+      0,
+      "CLIP"
+    ],
+    [
+      21,
+      19,
+      0,
+      6,
+      1,
+      "INT"
+    ],
+    [
+      22,
+      19,
+      1,
+      6,
+      2,
+      "INT"
+    ],
+    [
+      26,
+      21,
+      0,
+      6,
+      4,
+      "IMAGE"
+    ],
+    [
+      28,
+      22,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      29,
+      22,
+      1,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      31,
+      23,
+      0,
+      22,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      21,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.6303940863128483,
+      "offset": [
+        -739.8390359744728,
+        168.8015147974258
+      ]
+    },
+    "frontendVersion": "1.61.13"
+  },
+  "version": 0.4
+}
