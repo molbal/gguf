@@ -6,7 +6,7 @@ outline: [2, 3]
 
 # Image Edit
 
-Inpainting, image-to-image, and regional editing setups built on Flux 3 Klein, Qwen Image 2.1 Turbo, Qwen Image 2.1, Ideogram 4.6, and Krea 2 GGUF quants.
+Inpainting, image-to-image, and regional editing setups built on Fibo 2.0, Flux 3 Klein, Qwen Image 2.1 Turbo, Qwen Image 2.1, Ideogram 4, and Krea 2 GGUF quants.
 
 ## Inpainting
 
@@ -24,12 +24,15 @@ Chain a mask into the conditioning stage. The GGUF diffusion model regenerates o
 
 | Model | Repository                                                                      | Recommended formats |
 | --- |---------------------------------------------------------------------------------| --- |
+| Fibo 2.0 Dev | [molbal/fibo-2.0-GGUF](https://huggingface.co/molbal/fibo-2.0-GGUF) | Q8_CR, Q8_0, Q6_K, Q4_K_M |
+| Fibo 2.0 Edit Turbo | [molbal/fibo-2.0-GGUF](https://huggingface.co/molbal/fibo-2.0-GGUF) | Q8_CR, Q8_0, Q6_K, Q4_K_M |
 | [Flux 3 Klein](/models/flux-3-klein) | [molbal/Flux-3-Klein-GGUF](https://huggingface.co/molbal/Flux-3-Klein-GGUF)     | Q8_CR, Q8_0, Q6_K, Q4_CR_L, Q4_K_M |
 | Ideogram 4 | [molbal/ideogram-4-gguf](https://huggingface.co/molbal/ideogram-4-gguf)         | Q8_CR, Q8_0 |
 | Ideogram 4.6 | [molbal/Ideogram-4.6-gguf](https://huggingface.co/molbal/Ideogram-4.6-gguf)     | Q8_CR, Q8_0, Q6_K, Q4_CR_L, Q4_K_M |
 | Krea 2 | [molbal/krea2-gguf](https://huggingface.co/molbal/krea2-gguf)                   | Q8_0, Q4_K_M |
 | Qwen Image 2.1 Turbo | [molbal/Qwen-Image-2.1-Turbo-GGUF](https://huggingface.co/molbal/Qwen-Image-2.1-Turbo-GGUF) | Q8_CR, Q8_0, Q6_K, Q4_K_M |
 | Qwen Image 2.1 | [molbal/Qwen-Image-2.1-GGUF](https://huggingface.co/molbal/Qwen-Image-2.1-GGUF) | Q8_CR, Q8_0 |
+| [MiniMax H3 Image](/models/minimax-h3-image) | [molbal/miniMax-H3-Image-GGUF](https://huggingface.co/molbal/miniMax-H3-Image-GGUF) | Q8_0, Q4_K_M |
 
 ## Loading instructions
 
